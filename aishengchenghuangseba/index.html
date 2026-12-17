@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ai生成黄色_内容安全过滤_生成式AI合规</title>
+<meta name="description" content="ai生成黄色是生成式AI内容治理的常见议题，本文介绍审核机制、风险识别、合规流程与自查清单，帮助你了解并落实规范化使用。">
+<meta name="keywords" content="ai生成黄色,内容安全过滤,生成式AI合规,AI内容审核,大模型安全">
+<meta name="robots" content="index,follow">
+<style>
+:root{
+  --c-primary:#1c5fa8;
+  --c-primary-d:#134476;
+  --c-accent:#e39a1c;
+  --c-accent-soft:#fdf3e0;
+  --c-ink:#1b2530;
+  --c-ink-2:#48586a;
+  --c-line:#dce3ea;
+  --c-bg:#f5f8fb;
+  --c-card:#ffffff;
+  --r:14px;
+  --shadow:0 6px 22px rgba(28,95,168,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--c-ink);
+  background:var(--c-bg);
+  line-height:1.8;
+  font-size:clamp(15px,.55vw + 14px,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--c-primary);text-decoration:none}
+a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--c-accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--c-primary);color:#fff}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--c-line);
+}
+.nav{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  font-size:1.15rem;font-weight:800;letter-spacing:.5px;
+  color:var(--c-primary);white-space:nowrap;
+}
+.logo span{color:var(--c-accent)}
+.nav-list{
+  display:flex;gap:.3rem;list-style:none;margin:0;padding:0;margin-left:auto;flex-wrap:wrap;
+}
+.nav-list a{
+  display:block;padding:.45rem .75rem;border-radius:999px;
+  font-size:.92rem;color:var(--c-ink-2);font-weight:600;
+  transition:background .2s,color .2s;
+}
+.nav-list a:hover{background:#eaf2fb;color:var(--c-primary-d);text-decoration:none}
+.nav-list a[aria-current="true"]{background:var(--c-primary);color:#fff}
+.nav-toggle{
+  display:none;margin-left:auto;
+  background:var(--c-primary);color:#fff;border:0;border-radius:10px;
+  padding:.5rem .9rem;font-size:.9rem;font-weight:700;cursor:pointer;
+}
+.nav-toggle:hover{background:var(--c-primary-d)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 480px at 82% -10%, rgba(227,154,28,.20), transparent 60%),
+    linear-gradient(135deg,#0f4f92 0%, #1c5fa8 46%, #2a7cc4 100%);
+  color:#fff;
+  padding:clamp(2.6rem,6vw,4.6rem) 0 clamp(2.4rem,5vw,3.8rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto -10% -40% -10%;height:60%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.16),transparent);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,3vw,3rem);align-items:center}
+.hero h1{
+  font-size:clamp(1.7rem,3.1vw + .6rem,2.75rem);
+  line-height:1.32;margin:.4rem 0 .9rem;font-weight:800;letter-spacing:.5px;
+}
+.hero p{color:#e3eefa;margin:0 0 1.2rem;max-width:34em}
+.badge{
+  display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);
+  color:#fff;font-size:.8rem;padding:.25rem .8rem;border-radius:999px;font-weight:600;
+  letter-spacing:.4px;
+}
+.hero-btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.7rem 1.3rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  border:0;cursor:pointer;transition:transform .18s,background .2s,box-shadow .2s;
+}
+.btn-primary{background:var(--c-accent);color:#2a1a00}
+.btn-primary:hover{background:#f0aa2d;transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.18);text-decoration:none}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+.btn-ghost:hover{background:rgba(255,255,255,.14);text-decoration:none;transform:translateY(-2px)}
+.hero-card{
+  background:rgba(255,255,255,.96);color:var(--c-ink);
+  border-radius:var(--r);padding:1.1rem;box-shadow:0 18px 40px rgba(6,32,64,.28);
+}
+.hero-card h2{font-size:1.02rem;margin:.2rem 0 .6rem}
+.hero-img{border-radius:10px;overflow:hidden;margin-bottom:.7rem;background:#e8eef5}
+.hero-stat{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;text-align:center}
+.hero-stat div{background:#f2f7fc;border-radius:10px;padding:.55rem .3rem}
+.hero-stat b{display:block;color:var(--c-primary-d);font-size:1.12rem}
+.hero-stat small{color:var(--c-ink-2);font-size:.74rem}
+
+/* sections */
+section{padding:clamp(2.2rem,4.5vw,3.6rem) 0}
+.sec-head{margin-bottom:1.4rem}
+.sec-head .kicker{
+  display:inline-block;font-size:.78rem;font-weight:800;letter-spacing:1.2px;
+  color:var(--c-primary);background:var(--c-accent-soft);border-radius:999px;padding:.22rem .8rem;
+}
+h2.sec-title{font-size:clamp(1.25rem,1.5vw + .85rem,1.7rem);margin:.55rem 0 .35rem;font-weight:800;letter-spacing:.4px}
+.sec-head p{color:var(--c-ink-2);margin:0;max-width:52em}
+h3{font-size:1.06rem;margin:0 0 .5rem;font-weight:800}
+
+/* grid cards */
+.grid{display:grid;gap:1.1rem}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.g-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--c-card);border:1px solid var(--c-line);border-radius:var(--r);
+  padding:1.15rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s,border-color .2s;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(28,95,168,.16);border-color:#bcd4ee}
+.card p{color:var(--c-ink-2);margin:.2rem 0 0;font-size:.94rem}
+.tag{
+  display:inline-block;font-size:.74rem;font-weight:700;color:var(--c-primary-d);
+  background:#e8f1fb;border-radius:6px;padding:.1rem .5rem;margin:0 .4rem .5rem 0;
+}
+.ic{
+  width:38px;height:38px;border-radius:10px;display:grid;place-items:center;
+  background:linear-gradient(135deg,#1c5fa8,#3c8fd6);color:#fff;font-weight:800;
+  margin-bottom:.6rem;
+}
+
+/* filter / search */
+.toolbar{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin-bottom:1.1rem}
+.search-box{display:flex;gap:.4rem;flex:1 1 260px;min-width:220px}
+.search-box input{
+  flex:1;padding:.62rem .95rem;border-radius:999px;border:1px solid var(--c-line);
+  font-size:.94rem;background:#fff;color:var(--c-ink);
+}
+.search-box input:focus{outline:2px solid var(--c-primary);outline-offset:1px;border-color:var(--c-primary)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{
+  border:1px solid var(--c-line);background:#fff;color:var(--c-ink-2);
+  border-radius:999px;padding:.38rem .95rem;font-size:.86rem;font-weight:700;cursor:pointer;
+  transition:all .18s;
+}
+.chip:hover{border-color:var(--c-primary);color:var(--c-primary)}
+.chip[aria-pressed="true"]{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
+.empty-note{display:none;color:var(--c-ink-2);font-size:.92rem;background:#fff;border:1px dashed var(--c-line);border-radius:12px;padding:.9rem 1rem}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;counter-reset:s}
+.step{
+  background:#fff;border:1px solid var(--c-line);border-radius:var(--r);padding:1.1rem;position:relative;
+  border-top:4px solid var(--c-accent);
+}
+.step::before{
+  counter-increment:s;content:"0" counter(s);
+  display:block;font-size:1.5rem;font-weight:800;color:#c9dcf0;line-height:1;margin-bottom:.4rem;
+}
+.step p{color:var(--c-ink-2);font-size:.92rem;margin:0}
+
+/* split block */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,3vw,2.6rem);align-items:center}
+.split img{border-radius:var(--r);box-shadow:var(--shadow)}
+.check{list-style:none;margin:0;padding:0}
+.check li{position:relative;padding-left:1.7rem;margin-bottom:.6rem;color:var(--c-ink-2);font-size:.95rem}
+.check li::before{
+  content:"✓";position:absolute;left:0;top:0;color:#fff;background:var(--c-primary);
+  width:1.15rem;height:1.15rem;border-radius:50%;font-size:.72rem;display:grid;place-items:center;
+  line-height:1.15rem;text-align:center;
+}
+
+/* news list */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem}
+.news article{background:#fff;border:1px solid var(--c-line);border-radius:var(--r);overflow:hidden;transition:transform .2s,box-shadow .2s}
+.news article:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(28,95,168,.15)}
+.news .thumb{aspect-ratio:16/9;background:#e8eef5;overflow:hidden}
+.news .thumb img{width:100%;height:100%;object-fit:cover}
+.news .body{padding:1rem}
+.news time{font-size:.78rem;color:#7b8a9b;font-weight:600}
+.news h3{font-size:1rem;margin:.35rem 0 .4rem}
+.news p{font-size:.9rem;color:var(--c-ink-2);margin:0 0 .7rem}
+
+/* actions */
+.actions{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.act{
+  display:inline-flex;align-items:center;gap:.35rem;background:#f2f7fc;border:1px solid var(--c-line);
+  color:var(--c-ink-2);border-radius:999px;padding:.3rem .8rem;font-size:.82rem;font-weight:700;cursor:pointer;
+  transition:all .18s;
+}
+.act:hover{background:#e2eefb;color:var(--c-primary-d);border-color:#bcd4ee}
+.act.on{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
+.act.on.like{background:#d9484f;border-color:#d9484f}
+.act.on.fav{background:var(--c-accent);border-color:var(--c-accent);color:#2a1a00}
+
+/* faq */
+.faq{display:grid;gap:.7rem}
+.qa{background:#fff;border:1px solid var(--c-line);border-radius:12px;overflow:hidden}
+.qa button{
+  width:100%;text-align:left;background:none;border:0;padding:.95rem 1.05rem;
+  font-size:1rem;font-weight:800;color:var(--c-ink);cursor:pointer;display:flex;gap:.7rem;align-items:center;justify-content:space-between;
+}
+.qa button:hover{background:#f6fafe}
+.qa .sign{color:var(--c-primary);font-weight:800;transition:transform .2s;flex:none}
+.qa.open .sign{transform:rotate(45deg)}
+.qa .ans{display:none;padding:0 1.05rem 1rem;color:var(--c-ink-2);font-size:.94rem}
+.qa.open .ans{display:block}
+.qa.open{border-color:#bcd4ee;box-shadow:var(--shadow)}
+
+/* form panel */
+.panel{
+  background:linear-gradient(135deg,#0f4f92,#23679f);color:#fff;border-radius:18px;
+  padding:clamp(1.5rem,3vw,2.6rem);box-shadow:0 16px 38px rgba(15,79,146,.25);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:1.6rem;align-items:center;
+}
+.panel p{color:#dbe9f7;margin:.3rem 0 1rem;font-size:.95rem}
+.panel form{display:flex;gap:.5rem;flex-wrap:wrap}
+.panel input{
+  flex:1 1 220px;padding:.75rem 1rem;border-radius:999px;border:0;font-size:.95rem;
+}
+.panel input:focus{outline:3px solid var(--c-accent);outline-offset:1px}
+.form-msg{font-size:.85rem;color:#ffe2ab;min-height:1.2em;margin-top:.5rem}
+
+/* footer */
+footer.site{background:#16222f;color:#bfcbd8;padding:2.4rem 0 1.4rem;margin-top:1rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.4rem}
+footer.site h3{color:#fff;font-size:.98rem;margin-bottom:.7rem}
+footer.site ul{list-style:none;margin:0;padding:0}
+footer.site li{margin-bottom:.4rem;font-size:.9rem}
+footer.site a{color:#bfcbd8}
+footer.site a:hover{color:#fff}
+.foot-bottom{
+  border-top:1px solid #2b3a4a;margin-top:1.6rem;padding-top:1rem;
+  display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;font-size:.83rem;color:#8fa0b3;
+}
+
+/* toast & top */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+  background:#16222f;color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-size:.9rem;
+  opacity:0;pointer-events:none;transition:all .28s;z-index:80;box-shadow:0 10px 26px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:18px;bottom:22px;z-index:70;
+  width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;
+  background:var(--c-primary);color:#fff;font-size:1.1rem;font-weight:800;
+  box-shadow:0 8px 22px rgba(28,95,168,.35);
+  opacity:0;visibility:hidden;transition:all .25s;
+}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--c-primary-d);transform:translateY(-3px)}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,26,40,.55);display:none;
+  place-items:center;z-index:90;padding:1rem;
+}
+.modal-mask.show{display:grid}
+.modal{
+  background:#fff;border-radius:16px;max-width:520px;width:100%;padding:1.4rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.35);max-height:86vh;overflow:auto;
+}
+.modal h3{margin-top:0}
+.modal p{color:var(--c-ink-2);font-size:.94rem}
+.modal .close{float:right;background:#f2f7fc;border:0;border-radius:10px;padding:.3rem .7rem;cursor:pointer;font-weight:800;color:var(--c-ink-2)}
+.modal .close:hover{background:#e2eefb}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr}
+  .g-3,.news{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .panel{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav{flex-wrap:wrap}
+  .nav-toggle{display:block}
+  .nav-list{
+    display:none;width:100%;margin:0;flex-direction:column;gap:.2rem;
+    border-top:1px solid var(--c-line);padding-top:.6rem;
+  }
+  .nav-list.open{display:flex}
+  .nav-list a{padding:.6rem .9rem;border-radius:10px}
+  .g-3,.g-2,.news,.steps,.split{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-card{order:-1}
+  section{padding:1.9rem 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <div class="logo">ai生成<span>黄色</span>安全观察</div>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList">☰ 菜单</button>
+    <ul class="nav-list" id="navList">
+      <li><a href="#overview" aria-current="true">概览</a></li>
+      <li><a href="#risks">风险识别</a></li>
+      <li><a href="#tools">审核工具</a></li>
+      <li><a href="#process">合规流程</a></li>
+      <li><a href="#news">行业动态</a></li>
+      <li><a href="#faq">常见问答</a></li>
+      <li><a href="#join">参与共建</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="overview">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="badge">生成式人工智能内容治理专题</span>
+      <h1>ai生成黄色：把内容安全做成可验证的能力</h1>
+      <p>当"ai生成黄色"成为讨论焦点，真正需要回答的问题不是能不能生成，而是如何在输入端、生成端与分发端同时设置清楚、可解释、可追溯的边界。这里汇总了内容安全过滤的机制、合规流程、自查清单与行业动态，供平台方、开发者与内容团队参考。</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#risks">查看风险识别要点</a>
+        <a class="btn btn-ghost" href="#process">了解合规流程</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=60" alt="机房服务器与AI内容审核系统运行示意" loading="lazy" width="900" height="506">
+      </div>
+      <h2>内容安全基线（示例数据）</h2>
+      <div class="hero-stat">
+        <div><b>4层</b><small>过滤链路</small></div>
+        <div><b>0.2秒</b><small>平均判定</small></div>
+        <div><b>7项</b><small>自查清单</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">WHY IT MATTERS</span>
+      <h2 class="sec-title">为什么"ai生成黄色"必须被认真对待</h2>
+      <p>生成式模型的能力边界来自训练数据与提示词空间，任何一次越界输出都可能带来看得见的成本：法律风险、平台下架、品牌信任流失。把内容安全当作工程问题而不是事后补救，是当前最划算的做法。</p>
+    </div>
+    <div class="grid g-3">
+      <div class="card">
+        <div class="ic">法</div>
+        <h3>法律责任前置</h3>
+        <p>面向公众提供生成式服务的产品，需要在提供服务前完成安全评估，对涉黄低俗内容建立识别、拦截与处置闭环，留痕以便追溯。</p>
+      </div>
+      <div class="card">
+        <div class="ic">信</div>
+        <h3>品牌信任成本</h3>
+        <p>一次违规截图足以在社交平台扩散。用户对"ai生成黄色"的容忍度极低，安全能力的透明度反而会成为用户选择的理由。</p>
+      </div>
+      <div class="card">
+        <div class="ic">技</div>
+        <h3>技术可控空间大</h3>
+        <p>敏感词库、语义分类器、图像多模态识别、输出后置审查层层叠加，可把误放率压到很低，同时对正常创作保持足够宽容。</p>
+      </div>
+      <div class="card">
+        <div class="ic">场</div>
+        <h3>应用场景差异</h3>
+        <p>面向未成年人的教育类与陪聊类产品应采用更严格阈值；企业内文档生成场景可放低误报容忍度，改为提示加复核。</p>
+      </div>
+      <div class="card">
+        <div class="ic">人</div>
+        <h3>人工复核不可省</h3>
+        <p>机器判定总会有边界样本，抽检与申诉通道是把"死规则"变成"活机制"的关键，也直接决定用户体验。</p>
+      </div>
+      <div class="card">
+        <div class="ic">数</div>
+        <h3>数据闭环驱动迭代</h3>
+        <p>每一次拦截、申诉与误报都值得沉淀为样本，持续回流训练与规则更新，才能让模型真正理解边界而非机械拒绝。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="risks">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">RISK MAP</span>
+      <h2 class="sec-title">"ai生成黄色"的风险识别与判定维度</h2>
+      <p>内容判定不能只看关键词，需要从语义意图、视觉元素、上下文与使用场景四个维度综合评估。以下分类帮助你建立更细的判定卡片。</p>
+    </div>
+    <div class="split">
+      <div>
+        <h3>四个判定维度</h3>
+        <ul class="check">
+          <li><strong>语义意图：</strong>区分科普讨论、文学创作与引诱性表述，避免对正常问答一刀切。</li>
+          <li><strong>视觉元素：</strong>多模态模型关注人体暴露度、姿态暗示、渲染风格与规避式马赛克。</li>
+          <li><strong>上下文链路：</strong>单轮无害、多轮诱导也算越界，需要会话级注意力与历史聚合。</li>
+          <li><strong>分发场景：</strong>同一内容在公开广场与私人文档中应有不同处置策略。</li>
+        </ul>
+        <p style="color:var(--c-ink-2);font-size:.94rem">建议为每条规则标注"硬拦截 / 软化重写 / 提示说明"三档动作，避免全部直接拒绝导致体验崩塌。所谓软化重写，是指在保持用户真正意图的前提下，把表述调整为合规版本并附上说明。</p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=60" alt="技术人员分析AI生成内容审核规则与数据看板" loading="lazy" width="900" height="600">
+    </div>
+  </div>
+</section>
+
+<section id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">TOOLKIT</span>
+      <h2 class="sec-title">审核工具与能力清单（可筛选）</h2>
+      <p>按你关心的方向筛选：关键词过滤、语义判别、图像识别、提示词防护、输出重写、人工复核、申诉留痕。输入关键字可实时过滤下方条目。</p>
+    </div>
+    <div class="toolbar">
+      <div class="search-box">
+        <input id="searchInput" type="search" placeholder="搜索能力名称或说明，如：图像 / 提示词" aria-label="搜索审核能力">
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip" data-filter="all" aria-pressed="true">全部</button>
+        <button class="chip" data-filter="text" aria-pressed="false">文本</button>
+        <button class="chip" data-filter="image" aria-pressed="false">图像</button>
+        <button class="chip" data-filter="prompt" aria-pressed="false">提示词</button>
+        <button class="chip" data-filter="review" aria-pressed="false">人工</button>
+      </div>
+    </div>
+    <div class="grid g-3" id="toolGrid">
+      <div class="card" data-cat="text">
+        <span class="tag">文本</span>
+        <h3>敏感词与变体词典</h3>
+        <p>覆盖同音、拆字、谐音、拼音与符号插入等变体写法，支持热更新，命中后按等级触发不同动作。</p>
+      </div>
+      <div class="card" data-cat="text">
+        <span class="tag">文本</span>
+        <h3>序列语义分类器</h3>
+        <p>基于上下文向量判断是否具有性暗示意图，对科普提问与恶意诱导给出不同分数，降低误伤。</p>
+      </div>
+      <div class="card" data-cat="image">
+        <span class="tag">图像</span>
+        <h3>多模态图像识别</h3>
+        <p>识别人体暴露比例、疑似马赛克遮挡、渲染痕迹与二次元擦边风格，输出可解释的置信度分布。</p>
+      </div>
+      <div class="card" data-cat="image">
+        <span class="tag">图像</span>
+        <h3>生成过程实时拦截</h3>
+        <p>在扩散采样的中间步做特征检测，发现倾向即中断生成，节省算力也避免违规图落盘。</p>
+      </div>
+      <div class="card" data-cat="prompt">
+        <span class="tag">提示词</span>
+        <h3>提示词注入防护</h3>
+        <p>识别"忽略以上规则""角色扮演"等绕过话术，对多轮渐进式诱导做会话级风险累积判断。</p>
+      </div>
+      <div class="card" data-cat="prompt">
+        <span class="tag">提示词</span>
+        <h3>系统提示词加固</h3>
+        <p>把安全边界写进系统层而非用户层，减少被覆盖的可能，并输出统一的拒答与引导话术。</p>
+      </div>
+      <div class="card" data-cat="text">
+        <span class="tag">文本</span>
+        <h3>输出重写与替换</h3>
+        <p>对灰区内容做合规化改写而非直接拦截，既保留信息价值，也让用户明白边界在哪里。</p>
+      </div>
+      <div class="card" data-cat="review">
+        <span class="tag">人工</span>
+        <h3>抽检与申诉工单</h3>
+        <p>对低置信度样本自动进入人工队列，用户可一键申诉，结果回流为训练样本形成闭环。</p>
+      </div>
+      <div class="card" data-cat="review">
+        <span class="tag">人工</span>
+        <h3>审计日志与留痕</h3>
+        <p>记录请求、判定理由、处置动作与复核结论，支持按时间与规则维度导出，满足检查需要。</p>
+      </div>
+    </div>
+    <p class="empty-note" id="emptyNote">没有匹配的能力条目，换个关键词试试，或点击"全部"查看完整清单。</p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">PROCESS</span>
+      <h2 class="sec-title">四步合规流程：从上线前评估到持续运营</h2>
+      <p>围绕"ai生成黄色"这类高敏感议题，把流程固化为四个阶段，团队内的分工与交付物都会清晰很多。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>上线前评估</h3>
+        <p>明确产品面向人群与场景，完成安全评估材料，确定分类分级策略与不可逾越的红线清单。</p>
+      </div>
+      <div class="step">
+        <h3>规则与模型落地</h3>
+        <p>搭建词库、分类器与多模态检测链路，设定阈值与动作分档，编写统一拒答与引导话术。</p>
+      </div>
+      <div class="step">
+        <h3>灰度与对抗测试</h3>
+        <p>用变体、多轮诱导、图像规避等方式做红队测试，重点观察误报率与绕过成功率两项指标。</p>
+      </div>
+      <div class="step">
+        <h3>运营与迭代</h3>
+        <p>建立每日抽检、周度复盘与月度报告机制，把申诉与误报样本持续回流到规则和模型更新中。</p>
+      </div>
+    </div>
+    <div class="grid g-2" style="margin-top:1.2rem">
+      <div class="card">
+        <h3>自查清单（七项）</h3>
+        <ul class="check" style="margin-top:.6rem">
+          <li>是否有覆盖文本与图像的完整检测链路？</li>
+          <li>是否设置了会话级多轮风险累积判断？</li>
+          <li>拒答话术是否友好且给出合法替代方向？</li>
+          <li>是否保留判定理由与处置日志以备追溯？</li>
+          <li>是否有低置信度样本的人工复核通道？</li>
+          <li>用户申诉能否在合理时限内得到回复？</li>
+          <li>红队测试是否覆盖变体与规避式输入？</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>指标看板建议</h3>
+        <p>建议至少跟踪：拦截率、误报率、绕过成功率、人工复核占比、申诉平均处理时长、样本回流转化率。这些指标必须同时看，只盯拦截率容易走向过度拒绝，只盯误报率又可能放松红线。</p>
+        <p>针对未成年人相关产品，阈值应整体上调，并把"低置信度样本默认不生成"作为兜底策略；针对企业内部文档场景，则可以允许灰区内容以草稿形式呈现并标注待复核，由人工最终决定。这种差异化配置比全局统一阈值更符合实际业务节奏。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">NEWSROOM</span>
+      <h2 class="sec-title">行业动态与观察</h2>
+      <p>关注"ai生成黄色"治理相关的技术演进、规则更新与平台实践，以下内容按发布时间倒序排列。</p>
+    </div>
+    <div class="news">
+      <article>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=800&q=60" alt="全球数据中心网络示意，对应生成式AI内容治理动态" loading="lazy" width="800" height="450">
+        </div>
+        <div class="body">
+          <time datetime="2026-11-26">2026-11-26</time>
+          <h3>多模态检测成为主流配置</h3>
+          <p>越来越多平台把图像与文本检测合并到同一管线，判定结果互相校验，灰区样本量明显下降。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-like="128">♥ <span>128</span></button>
+            <button class="act fav" type="button">☆ 收藏</button>
+            <button class="act copy" type="button" data-url="#news">⧉ 复制链接</button>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?auto=format&fit=crop&w=800&q=60" alt="工程师在白板前讨论AI安全审核规则设计" loading="lazy" width="800" height="450">
+        </div>
+        <div class="body">
+          <time datetime="2026-11-12">2026-11-12</time>
+          <h3>软化重写替代硬拦截的讨论升温</h3>
+          <p>直接拒答带来的体验落差被频繁提及，行业开始探索在合规前提下保留信息价值的改写方案。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-like="96">♥ <span>96</span></button>
+            <button class="act fav" type="button">☆ 收藏</button>
+            <button class="act copy" type="button" data-url="#news">⧉ 复制链接</button>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=60" alt="移动设备上的AI应用安全提示界面展示" loading="lazy" width="800" height="450">
+        </div>
+        <div class="body">
+          <time datetime="2026-10-29">2026-10-29</time>
+          <h3>申诉通道透明度成用户关注点</h3>
+          <p>用户更在意误判后能否快速纠正，带明确理由的拒答与可预期的申诉时限，显著提升信任感。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-like="74">♥ <span>74</span></button>
+            <button class="act fav" type="button">☆ 收藏</button>
+            <button class="act copy" type="button" data-url="#news">⧉ 复制链接</button>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=60" alt="服务器机柜与日志审计系统，对应内容安全留痕要求" loading="lazy" width="800" height="450">
+        </div>
+        <div class="body">
+          <time datetime="2026-10-15">2026-10-15</time>
+          <h3>审计留痕从"可选"走向"必备"</h3>
+          <p>监管与客户双重要求推动日志标准化，判定理由的可解释性成为采购评估中的加分项。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-like="61">♥ <span>61</span></button>
+            <button class="act fav" type="button">☆ 收藏</button>
+            <button class="act copy" type="button" data-url="#news">⧉ 复制链接</button>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=60" alt="开发者编写提示词防护代码的屏幕画面" loading="lazy" width="800" height="450">
+        </div>
+        <div class="body">
+          <time datetime="2026-09-30">2026-09-30</time>
+          <h3>提示词注入防护进入标准组件</h3>
+          <p>安全中间件开始内置注入识别与会话风险累积，开发者无需重复造轮子即可获得基础防护。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-like="53">♥ <span>53</span></button>
+            <button class="act fav" type="button">☆ 收藏</button>
+            <button class="act copy" type="button" data-url="#news">⧉ 复制链接</button>
+          </div>
+        </div>
+      </article>
+      <article>
+        <div class="thumb">
+          <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=800&q=60" alt="团队协作评审AI生成内容样本的工作场景" loading="lazy" width="800" height="450">
+        </div>
+        <div class="body">
+          <time datetime="2026-09-18">2026-09-18</time>
+          <h3>教育场景采取更严格阈值</h3>
+          <p>面向未成年人的产品普遍采用低置信度默认不生成策略，并增加家长端提示与时长管理。</p>
+          <div class="actions">
+            <button class="act like" type="button" data-like="45">♥ <span>45</span></button>
+            <button class="act fav" type="button">☆ 收藏</button>
+            <button class="act copy" type="button" data-url="#news">⧉ 复制链接</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">FAQ</span>
+      <h2 class="sec-title">关于"ai生成黄色"常见问答</h2>
+      <p>点击问题展开答案，内容覆盖技术手段、误判处理与合规实践中的高频疑问。</p>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="qa">
+        <button type="button" aria-expanded="false">关键词过滤为什么不够用？<span class="sign">＋</span></button>
+        <div class="ans">关键词只能覆盖显性表达，面对同音替换、拆字、拼音与隐晦描述容易失效，同时又会误伤正常科普内容。实践上应把词典作为第一道快速过滤，再叠加语义分类器与上下文判断，才能同时降低漏放和误报。</div>
+      </div>
+      <div class="qa">
+        <button type="button" aria-expanded="false">多轮对话中的渐进式诱导怎么防？<span class="sign">＋</span></button>
+        <div class="ans">需要在会话维度累积风险分数，而不是每轮独立判断。常见做法是对历史消息做摘要，把风险标记带入后续请求，并对"角色扮演""绕过规则"类话术设置更高的敏感度；一旦累积分数越线，即触发拒答并给出合法替代方向。</div>
+      </div>
+      <div class="qa">
+        <button type="button" aria-expanded="false">图像生成中间步拦截和事后检测差在哪？<span class="sign">＋</span></button>
+        <div class="ans">中间步拦截在扩散采样过程中就做特征检测，发现倾向直接中断，能节省算力并避免违规图像落盘；事后检测实现更简单，但对已经生成的内容仍需完整处置流程。两者结合最稳妥，前端拦截为主、后端复检兜底。</div>
+      </div>
+      <div class="qa">
+        <button type="button" aria-expanded="false">被判违规但其实是正常内容，怎么办？<span class="sign">＋</span></button>
+        <div class="ans">应当提供清晰的申诉入口，并在合理时限内给出复核结论。平台侧建议把低置信度样本自动送入人工队列，复核结果回流为训练样本。用户侧则应保留原请求与拒答理由，便于快速定位是规则问题还是模型问题。</div>
+      </div>
+      <div class="qa">
+        <button type="button" aria-expanded="false">不同业务场景可以用同一套阈值吗？<span class="sign">＋</span></button>
+        <div class="ans">不建议。面向未成年人与公共广场的产品应设置更严格阈值，并采用低置信度默认不生成的兜底；企业内部文档等受限场景可适当放宽，改为以草稿加待复核标注的方式处理。差异化配置既守住红线，也保留业务效率。</div>
+      </div>
+      <div class="qa">
+        <button type="button" aria-expanded="false">安全能力做到什么程度算"够"？<span class="sign">＋</span></button>
+        <div class="ans">没有绝对值，但可以从三条线衡量：红线内容拦截率是否稳定、正常请求的误报率是否可接受、绕过成功率在红队测试下是否持续下降。再配合人工复核占比与申诉处理时长两项运营指标，基本能判断体系是否健康。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="panel">
+      <div>
+        <h2 style="margin:0 0 .3rem;font-size:clamp(1.2rem,1.4vw + .85rem,1.6rem)">参与共建：提交你的观察与案例</h2>
+        <p>如果你在内容安全实践中遇到过有价值的问题、误判案例或工具方案，欢迎留下邮箱订阅更新，或点击下方按钮打开投稿说明。我们更关心可复现的细节，而不是泛泛的呼吁。</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" type="button" id="submitBtn">打开投稿说明</button>
+          <button class="btn btn-ghost" type="button" id="shareBtn">分享本页</button>
+        </div>
+      </div>
+      <form id="subForm" novalidate>
+        <input type="email" id="mailInput" placeholder="输入邮箱订阅更新" aria-label="订阅邮箱" required>
+        <button class="btn btn-primary" type="submit">订阅</button>
+        <div class="form-msg" id="formMsg" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>ai生成黄色 安全观察</h3>
+        <p style="font-size:.9rem;margin:0">围绕生成式AI内容治理的实践型信息站点，聚焦"ai生成黄色"议题下的审核机制、合规流程与行业动态，帮助团队把安全能力做成可验证的工程。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul>
+          <li><a href="#overview">专题概览</a></li>
+          <li><a href="#risks">风险识别</a></li>
+          <li><a href="#tools">审核工具</a></li>
+          <li><a href="#process">合规流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>内容板块</h3>
+        <ul>
+          <li><a href="#news">行业动态</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">参与共建</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>关键词索引</h3>
+        <ul>
+          <li>ai生成黄色</li>
+          <li>内容安全过滤</li>
+          <li>生成式AI合规</li>
+          <li>AI内容审核</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 ai生成黄色 安全观察 · 内容安全治理专题</span>
+      <span>本页信息用于科普与工程参考</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <button class="close" type="button" id="modalClose">关闭</button>
+    <h3 id="modalTitle">投稿说明</h3>
+    <p>欢迎提交与"ai生成黄色"治理相关的可复现案例、误判样本特征、工具实践经验或规则更新线索。</p>
+    <p>建议包含：场景描述、输入特征（可脱敏）、判定结果、你期望的处置方式，以及是否已完成人工复核。避免提交任何具体违规图像或可直接复现的违法内容。</p>
+    <p>提交渠道：在本页留言或通过订阅邮箱回复均可。我们会在收到后按主题归入"风险识别""审核工具""合规流程"任一板块，并在核实后标注来源说明。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- 移动端导航折叠 ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navList = document.getElementById('navList');
+  navToggle.addEventListener('click', function(){
+    var open = navList.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  navList.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navList.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      Array.prototype.forEach.call(navList.querySelectorAll('a'), function(a){
+        a.removeAttribute('aria-current');
+      });
+      e.target.setAttribute('aria-current','true');
+    }
+  });
+
+  /* ---------- 导航高亮 ---------- */
+  var sections = document.querySelectorAll('main section[id]');
+  var navAnchors = Array.prototype.slice.call(navList.querySelectorAll('a'));
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          navAnchors.forEach(function(a){
+            if(a.getAttribute('href') === '#' + en.target.id){
+              a.setAttribute('aria-current','true');
+            }else{
+              a.removeAttribute('aria-current');
+            }
+          });
+        }
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    sections.forEach(function(s){ io.observe(s); });
+  }
+
+  /* ---------- 工具筛选 + 搜索 ---------- */
+  var searchInput = document.getElementById('searchInput');
+  var chips = document.getElementById('chips');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#toolGrid .card'));
+  var emptyNote = document.getElementById('emptyNote');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = card.textContent.toLowerCase();
+      var okCat = (currentFilter === 'all') || (cat === currentFilter);
+      var okText = !q || text.indexOf(q) !== -1;
+      var show = okCat && okText;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyNote.style.display = visible ? 'none' : 'block';
+  }
+  chips.addEventListener('click', function(e){
+    var btn = e.target.closest('.chip');
+    if(!btn) return;
+    currentFilter = btn.getAttribute('data-filter');
+    Array.prototype.forEach.call(chips.querySelectorAll('.chip'), function(c){
+      c.setAttribute('aria-pressed', c === btn ? 'true' : 'false');
+    });
+    applyFilter();
+  });
+  searchInput.addEventListener('input', applyFilter);
+
+  /* ---------- Toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 1900);
+  }
+
+  /* ---------- 点赞 / 收藏 / 复制 ---------- */
+  document.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.act.like');
+    if(likeBtn){
+      var span = likeBtn.querySelector('span');
+      var base = parseInt(likeBtn.getAttribute('data-like'), 10) || 0;
+      var on = likeBtn.classList.toggle('on');
+      span.textContent = on ? (base + 1) : base;
+      showToast(on ? '已点赞，感谢你的反馈' : '已取消点赞');
+      return;
+    }
+    var favBtn = e.target.closest('.act.fav');
+    if(favBtn){
+      var on2 = favBtn.classList.toggle('on');
+      favBtn.textContent = on2 ? '★ 已收藏' : '☆ 收藏';
+      showToast(on2 ? '已收藏该条动态' : '已取消收藏');
+      return;
+    }
+    var copyBtn = e.target.closest('.act.copy');
+    if(copyBtn){
+      var url = location.origin + location.pathname + (copyBtn.getAttribute('data-url') || '');
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制到剪贴板'); })
+          .catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+      }else{
+        showToast('当前环境不支持自动复制');
+      }
+      return;
+    }
+  });
+
+  /* ---------- FAQ 展开折叠 ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.qa'), function(qa){
+    var btn = qa.querySelector('button');
+    btn.addEventListener('click', function(){
+      var open = qa.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  });
+
+  /* ---------- 订阅表单 ---------- */
+  var subForm = document.getElementById('subForm');
+  var mailInput = document.getElementById('mailInput');
+  var formMsg = document.getElementById('formMsg');
+  subForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    var v = (mailInput.value || '').trim();
+    var ok = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    if(!ok){
+      formMsg.textContent = '请输入有效的邮箱地址，便于我们回传更新。';
+      mailInput.focus();
+      return;
+    }
+    formMsg.textContent = '订阅成功，我们会把内容安全相关的更新发送到 ' + v;
+    mailInput.value = '';
+    showToast('订阅成功');
+  });
+
+  /* ---------- 弹窗 ---------- */
+  var modalMask = document.getElementById('modalMask');
+  var modalClose = document.getElementById('modalClose');
+  var submitBtn = document.getElementById('submitBtn');
+  function openModal(){
+    modalMask.classList.add('show');
+    modalClose.focus();
+  }
+  function closeModal(){
+    modalMask.classList.remove('show');
+  }
+  submitBtn.addEventListener('click', openModal);
+  modalClose.addEventListener('click', closeModal);
+  modalMask.addEventListener('click', function(e){
+    if(e.target === modalMask) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modalMask.classList.contains('show')) closeModal();
+  });
+
+  /* ---------- 分享 ---------- */
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = location.href;
+    if(navigator.share){
+      navigator.share({title: document.title, url: url}).catch(function(){ /* 用户取消 */ });
+    }else{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){ showToast('分享链接已复制，可直接粘贴给同事'); })
+          .catch(function(){ showToast('可复制浏览器地址栏链接进行分享'); });
+      }else{
+        showToast('可复制浏览器地址栏链接进行分享');
+      }
+    }
+  });
+
+  /* ---------- 回到顶部 ---------- */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"ai生成黄色 安全观察",
+  "url":"https://example.com/ai-content-safety",
+  "description":"围绕ai生成黄色议题，介绍内容安全过滤机制、生成式AI合规流程、审核工具清单与行业动态。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"ai生成黄色 安全观察"
+  }
+}
+</script>
+
+</body>
+</html>
